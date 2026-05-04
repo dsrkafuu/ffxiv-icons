@@ -16,3 +16,7 @@ Includes:
 - Extract data from the companion app
 - Convert the font files to SVGs at https://convertio.co/ttf-svg/
 - Run SVG splitting script to split the SVGs into individual icons
+
+## LICENSE
+
+All icons are proprietary and owned by Square Enix. This repository is for educational and personal use only. Do not use these icons for commercial purposes without permission from Square Enix.
