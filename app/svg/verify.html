@@ -1,0 +1,2977 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <style>
+        @font-face {
+            font-family: 'SourceFont';
+            src: url('source-font.ttf') format('truetype');
+            font-weight: normal;
+            font-style: normal
+        }
+
+        i {
+
+            display: inline-block;
+            font: normal normal normal 50px/1 SourceFont;
+            text-rendering: auto;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            font-size: 130px;
+        }
+
+        img.svg-icon {
+            height: 130px;
+        }
+        img.png-icon {
+            height: 130px;
+        }
+
+        .row {
+            clear: both;
+            max-width: 1050px;
+            margin: 35px auto;
+            padding: 20px 0;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .row:after {
+            content: ".";
+            visibility: hidden;
+            display: block;
+            height: 0;
+            clear: both;
+        }
+
+        .col
+        {
+            float: left;
+            width: 200px;
+        }
+
+        .col.icon-ref
+        {
+            padding: 35px;
+            font-size: 20px;
+            color: silver;
+        }
+
+        .col.header
+        {
+            height: 40px;
+            padding: 0 5px;
+            font-weight: bold;
+            color: silver;
+            text-align: center;
+        }
+
+        .blast-app_address:before { content: "\e010"}
+.blast-app_friend:before { content: "\e020"}
+.blast-app_fc:before { content: "\e021"}
+.blast-app_ls:before { content: "\e022"}
+.blast-app_favorite:before { content: "\e030"}
+.blast-app_favorite_list:before { content: "\e031"}
+.blast-app_group:before { content: "\e050"}
+.blast-app_group_add:before { content: "\e052"}
+.blast-app_talk:before { content: "\e060"}
+.blast-app_character:before { content: "\e070"}
+.blast-app_character_add:before { content: "\e072"}
+.blast-app_character_info:before { content: "\e073"}
+.blast-app_mobile:before { content: "\e074"}
+.blast-CrossWorld:before { content: "\e075"}
+.blast-FFXIVMeteo:before { content: "\e076"}
+.blast-ViewMove:before { content: "\e077"}
+.blast-app_world_home:before { content: "\e078"}
+.blast-app_world_wanderer:before { content: "\e079"}
+.blast-app_block:before { content: "\e080"}
+.blast-app_block_list:before { content: "\e081"}
+.blast-app_black:before { content: "\e090"}
+.blast-app_black_list:before { content: "\e091"}
+.blast-NaviLeft:before { content: "\e100"}
+.blast-NaviRight:before { content: "\e101"}
+.blast-NaviUp:before { content: "\e102"}
+.blast-NaviBottom:before { content: "\e103"}
+.blast-NaviArrowLeft:before { content: "\e110"}
+.blast-NaviArrowRight:before { content: "\e111"}
+.blast-app_action_paging_prev:before { content: "\e112"}
+.blast-app_action_paging_next:before { content: "\e113"}
+.blast-NavigationClose:before { content: "\e120"}
+.blast-Add:before { content: "\e302"}
+.blast-Add:before { content: "\e121"}
+.blast-app_action_block_open:before { content: "\e122"}
+.blast-app_action_block_close:before { content: "\e123"}
+.blast-app_status_online:before { content: "\e150"}
+.blast-app_status_contents:before { content: "\e151"}
+.blast-app_status_loading:before { content: "\e152"}
+.blast-app_online_unknown:before { content: "\e161"}
+.blast-NaviMenu:before { content: "\e200"}
+.blast-app_navi_drawer:before { content: "\e201"}
+.blast-app_navi_paste:before { content: "\e202"}
+.blast-app_navi_menu_dot:before { content: "\e204"}
+.blast-app_navi_head:before { content: "\e205"}
+.blast-NaviSearch:before { content: "\e210"}
+.blast-NaviInputClear:before { content: "\e511"}
+.blast-NaviInputClear:before { content: "\e211"}
+.blast-app_drawer_setting:before { content: "\e220"}
+.blast-DrawerCustom:before { content: "\e221"}
+.blast-DrawerDelete:before { content: "\e230"}
+.blast-DrawerExit:before { content: "\e231"}
+.blast-app_drawer_sort_online:before { content: "\e232"}
+.blast-app_drawer_sort_user:before { content: "\e233"}
+.blast-app_drawer_character_change:before { content: "\e234"}
+.blast-ViewRefresh:before { content: "\e240"}
+.blast-ViewLoad:before { content: "\e241"}
+.blast-app_view_list:before { content: "\e250"}
+.blast-app_view_grid:before { content: "\e251"}
+.blast-ViewDetail:before { content: "\e252"}
+.blast-app_view_zoom:before { content: "\e253"}
+.blast-app_drawer_service:before { content: "\e261"}
+.blast-app_drawer_news:before { content: "\e262"}
+.blast-app_drawer_guide:before { content: "\e263"}
+.blast-app_drawer_qa:before { content: "\e264"}
+.blast-app_drawer_support:before { content: "\e265"}
+.blast-app_drawer_edb:before { content: "\e266"}
+.blast-app_drawer_game_help:before { content: "\e267"}
+.blast-app_drawer_patchnote:before { content: "\e268"}
+.blast-app_notification_topics:before { content: "\e271"}
+.blast-app_notification_notices:before { content: "\e272"}
+.blast-app_notification_maintenance:before { content: "\e273"}
+.blast-app_notification_updates:before { content: "\e274"}
+.blast-app_notification_status:before { content: "\e275"}
+.blast-Chat:before { content: "\e300"}
+.blast-app_chat_bg:before { content: "\e303"}
+.blast-app_chat_bg_trim:before { content: "\e304"}
+.blast-app_chat_photo:before { content: "\e305"}
+.blast-MessageSend:before { content: "\e310"}
+.blast-app_chat_stamp:before { content: "\e311"}
+.blast-app_reaction_template:before { content: "\e313"}
+.blast-app_reaction_emoji_add:before { content: "\e314"}
+.blast-app_reaction_template_add:before { content: "\e315"}
+.blast-app_reaction_list:before { content: "\e316"}
+.blast-ChatReadOk:before { content: "\e502"}
+.blast-ChatReadOk:before { content: "\e320"}
+.blast-ChatMute:before { content: "\e321"}
+.blast-ChatQuote:before { content: "\e322"}
+.blast-ChatReadHidden:before { content: "\e323"}
+.blast-ChatDeleted:before { content: "\e324"}
+.blast-app_chat_pinned:before { content: "\e325"}
+.blast-app_fc_chat_feature2:before { content: "\e341"}
+.blast-app_fellow:before { content: "\e350"}
+.blast-app_fellow_search:before { content: "\e351"}
+.blast-app_fellow_detail:before { content: "\e352"}
+.blast-app_fellow_board:before { content: "\e353"}
+.blast-app_fellow_member:before { content: "\e354"}
+.blast-app_fellow_member_master:before { content: "\e355"}
+.blast-app_fellow_member_admin:before { content: "\e356"}
+.blast-app_fellow_manage_master:before { content: "\e357"}
+.blast-app_fellow_manage_recruiter:before { content: "\e358"}
+.blast-app_fellow_topic:before { content: "\e361"}
+.blast-app_fellow_question:before { content: "\e362"}
+.blast-app_fellow_memo:before { content: "\e363"}
+.blast-app_fellow_activity:before { content: "\e364"}
+.blast-app_fellow_question_active:before { content: "\e371"}
+.blast-app_fellow_question_none:before { content: "\e372"}
+.blast-app_fellow_question_vote:before { content: "\e373"}
+.blast-app_fellow_question_most:before { content: "\e374"}
+.blast-app_fellow_recruit_joined:before { content: "\e381"}
+.blast-app_fellow_recruit_message:before { content: "\e382"}
+.blast-app_fellow_recruit_info:before { content: "\e383"}
+.blast-app_fellow_recruit_language:before { content: "\e384"}
+.blast-Schedule:before { content: "\e400"}
+.blast-ScheduleAdd:before { content: "\e402"}
+.blast-ScheduleCancel:before { content: "\e403"}
+.blast-ScheduleTime:before { content: "\e410"}
+.blast-ScheduleDetails:before { content: "\e411"}
+.blast-ScheduleMember:before { content: "\e412"}
+.blast-ScheduleHistory:before { content: "\e701"}
+.blast-ScheduleHistory:before { content: "\e413"}
+.blast-ScheduleShare:before { content: "\e414"}
+.blast-Leader:before { content: "\e415"}
+.blast-NotificationOn:before { content: "\e450"}
+.blast-NotificationOff:before { content: "\e451"}
+.blast-ScheduleAlerm:before { content: "\e452"}
+.blast-app_schedule_repeat_parent:before { content: "\e461"}
+.blast-app_schedule_repeat_child:before { content: "\e462"}
+.blast-app_schedule_single:before { content: "\e463"}
+.blast-CheckBoxOff:before { content: "\e500"}
+.blast-CheckBoxOn:before { content: "\e501"}
+.blast-CheckBoxClear:before { content: "\e503"}
+.blast-RadioButtonOff:before { content: "\e505"}
+.blast-RadioButtonOn:before { content: "\e506"}
+.blast-FormEdit:before { content: "\e510"}
+.blast-CopyPaste:before { content: "\e520"}
+.blast-ItemBuyBack:before { content: "\f207"}
+.blast-ItemBuyBack:before { content: "\e601"}
+.blast-app_item_merge_duplicates:before { content: "\e602"}
+.blast-Market:before { content: "\e700"}
+.blast-MarketLimit:before { content: "\e702"}
+.blast-MarketPurchase:before { content: "\e703"}
+.blast-app_market_exhibit:before { content: "\e704"}
+.blast-app_market_notification_alert:before { content: "\e705"}
+.blast-app_market_filter_acquired:before { content: "\e706"}
+.blast-app_market_checker_trend_up:before { content: "\e711"}
+.blast-app_market_checker_trend_down:before { content: "\e712"}
+.blast-app_market_checker_trend_flat:before { content: "\e713"}
+.blast-app_venture:before { content: "\e750"}
+.blast-app_venture_target:before { content: "\e751"}
+.blast-app_config_share:before { content: "\e761"}
+.blast-app_config_share_data:before { content: "\e762"}
+.blast-app_config_share_passkey:before { content: "\e763"}
+.blast-PaymentCoin:before { content: "\e800"}
+.blast-app_market_purchase:before { content: "\e801"}
+.blast-app_payment_symbol:before { content: "\e802"}
+.blast-app_home_menu_community:before { content: "\e841"}
+.blast-app_home_menu_schedule:before { content: "\e842"}
+.blast-app_home_menu_address:before { content: "\e843"}
+.blast-app_home_menu_inventory:before { content: "\e844"}
+.blast-app_home_menu_market_exhibit:before { content: "\e845"}
+.blast-app_home_menu_market_purchase:before { content: "\e846"}
+.blast-app_home_command_ok:before { content: "\e851"}
+.blast-app_home_command_ng:before { content: "\e852"}
+.blast-app_home_command_limit:before { content: "\e853"}
+.blast-app_home_command_view:before { content: "\e854"}
+.blast-app_home_custom:before { content: "\e861"}
+.blast-app_home_setting_style:before { content: "\e862"}
+.blast-app_home_setting_text:before { content: "\e863"}
+.blast-app_home_setting_menu:before { content: "\e864"}
+.blast-SymbolAlert:before { content: "\e900"}
+.blast-SymbolQuestion:before { content: "\e901"}
+.blast-SymbolCheck:before { content: "\e902"}
+.blast-SymbolCross:before { content: "\e903"}
+.blast-SymbolMail:before { content: "\e904"}
+.blast-SymbolLock:before { content: "\e905"}
+.blast-ExternalLink:before { content: "\e906"}
+.blast-SymbolAdd:before { content: "\e907"}
+.blast-SquareBoxAlert:before { content: "\e910"}
+.blast-SquareBoxQuestion:before { content: "\e911"}
+.blast-SquareBoxCheck:before { content: "\e912"}
+.blast-SquareBoxCross:before { content: "\e913"}
+.blast-TriangleBoxAlert:before { content: "\e919"}
+.blast-app_symbol_alert_triangle_outline:before { content: "\e920"}
+.blast-SquareFrameCheck:before { content: "\e922"}
+.blast-SymbolInformation:before { content: "\e930"}
+.blast-app_symbol_info_circle:before { content: "\e931"}
+.blast-app_symbol_check_circle:before { content: "\e932"}
+.blast-SymbolMamet:before { content: "\e951"}
+.blast-SymbolMoogle:before { content: "\e952"}
+.blast-SymbolAlarmClock:before { content: "\e953"}
+.blast-app_symbol_dc:before { content: "\e956"}
+.blast-app_symbol_sound_play:before { content: "\e960"}
+.blast-app_symbol_sound_stop:before { content: "\e961"}
+.blast-app_symbol_hourglass:before { content: "\e962"}
+.blast-class_job_001:before { content: "\f001"}
+.blast-class_job_002:before { content: "\f002"}
+.blast-class_job_003:before { content: "\f003"}
+.blast-class_job_004:before { content: "\f004"}
+.blast-class_job_005:before { content: "\f005"}
+.blast-class_job_006:before { content: "\f006"}
+.blast-class_job_007:before { content: "\f007"}
+.blast-class_job_008:before { content: "\f008"}
+.blast-class_job_009:before { content: "\f009"}
+.blast-class_job_010:before { content: "\f010"}
+.blast-class_job_011:before { content: "\f011"}
+.blast-class_job_012:before { content: "\f012"}
+.blast-class_job_013:before { content: "\f013"}
+.blast-class_job_014:before { content: "\f014"}
+.blast-class_job_015:before { content: "\f015"}
+.blast-class_job_016:before { content: "\f016"}
+.blast-class_job_017:before { content: "\f017"}
+.blast-class_job_018:before { content: "\f018"}
+.blast-class_job_019:before { content: "\f019"}
+.blast-class_job_020:before { content: "\f020"}
+.blast-class_job_021:before { content: "\f021"}
+.blast-class_job_022:before { content: "\f022"}
+.blast-class_job_023:before { content: "\f023"}
+.blast-class_job_024:before { content: "\f024"}
+.blast-class_job_025:before { content: "\f025"}
+.blast-class_job_026:before { content: "\f026"}
+.blast-class_job_027:before { content: "\f027"}
+.blast-class_job_028:before { content: "\f028"}
+.blast-class_job_029:before { content: "\f029"}
+.blast-class_job_030:before { content: "\f030"}
+.blast-class_job_031:before { content: "\f031"}
+.blast-class_job_032:before { content: "\f032"}
+.blast-class_job_033:before { content: "\f033"}
+.blast-class_job_034:before { content: "\f034"}
+.blast-class_job_035:before { content: "\f035"}
+.blast-class_job_036:before { content: "\f036"}
+.blast-class_job_037:before { content: "\f037"}
+.blast-class_job_038:before { content: "\f038"}
+.blast-class_job_039:before { content: "\f039"}
+.blast-class_job_040:before { content: "\f040"}
+.blast-class_job_041:before { content: "\f041"}
+.blast-class_job_042:before { content: "\f042"}
+.blast-Armoury_MainArm:before { content: "\f081"}
+.blast-Armoury_SubArm:before { content: "\f082"}
+.blast-Armoury_Head:before { content: "\f124"}
+.blast-Armoury_Head:before { content: "\f083"}
+.blast-Armoury_Body:before { content: "\f126"}
+.blast-Armoury_Body:before { content: "\f084"}
+.blast-Armoury_Hands:before { content: "\f129"}
+.blast-Armoury_Hands:before { content: "\f085"}
+.blast-Armoury_Waist:before { content: "\f131"}
+.blast-Armoury_Waist:before { content: "\f086"}
+.blast-Armoury_Legs:before { content: "\f128"}
+.blast-Armoury_Legs:before { content: "\f087"}
+.blast-Armoury_Feet:before { content: "\f130"}
+.blast-Armoury_Feet:before { content: "\f088"}
+.blast-Armoury_Earrings:before { content: "\f133"}
+.blast-Armoury_Earrings:before { content: "\f089"}
+.blast-Armoury_Necklace:before { content: "\f132"}
+.blast-Armoury_Necklace:before { content: "\f090"}
+.blast-Armoury_Bracelets:before { content: "\f134"}
+.blast-Armoury_Bracelets:before { content: "\f091"}
+.blast-Armoury_Ring:before { content: "\f135"}
+.blast-Armoury_Ring:before { content: "\f092"}
+.blast-Armoury_SoulCrystal:before { content: "\f093"}
+.blast-ItemCategory_PGL:before { content: "\f101"}
+.blast-ItemCategory_GLA:before { content: "\f102"}
+.blast-ItemCategory_MRD:before { content: "\f103"}
+.blast-ItemCategory_LNC:before { content: "\f104"}
+.blast-ItemCategory_ARC:before { content: "\f105"}
+.blast-ItemCategory_ROG:before { content: "\f106"}
+.blast-ItemCategory_CNJ:before { content: "\f107"}
+.blast-ItemCategory_THM:before { content: "\f108"}
+.blast-ItemCategory_ACN:before { content: "\f109"}
+.blast-ItemCategory_Shield:before { content: "\f110"}
+.blast-ItemCategory_CRP:before { content: "\f141"}
+.blast-ItemCategory_CRP:before { content: "\f112"}
+.blast-ItemCategory_BSM:before { content: "\f140"}
+.blast-ItemCategory_BSM:before { content: "\f113"}
+.blast-ItemCategory_ARM:before { content: "\f114"}
+.blast-ItemCategory_GSM:before { content: "\f115"}
+.blast-ItemCategory_LTW:before { content: "\f143"}
+.blast-ItemCategory_LTW:before { content: "\f116"}
+.blast-ItemCategory_WVR:before { content: "\f142"}
+.blast-ItemCategory_WVR:before { content: "\f117"}
+.blast-ItemCategory_ALC:before { content: "\f145"}
+.blast-ItemCategory_ALC:before { content: "\f118"}
+.blast-ItemCategory_CUL:before { content: "\f137"}
+.blast-ItemCategory_CUL:before { content: "\f119"}
+.blast-ItemCategory_MIN:before { content: "\f139"}
+.blast-ItemCategory_MIN:before { content: "\f120"}
+.blast-ItemCategory_BTN:before { content: "\f121"}
+.blast-ItemCategory_fisher:before { content: "\f138"}
+.blast-ItemCategory_fisher:before { content: "\f122"}
+.blast-ItemCategory_Fishing Tackle:before { content: "\f123"}
+.blast-ItemCategory_Medicine:before { content: "\f136"}
+.blast-ItemCategory_Bone:before { content: "\f144"}
+.blast-ItemCategory_Meal:before { content: "\f146"}
+.blast-ItemCategory_Dye:before { content: "\f147"}
+.blast-ItemCategory_Part:before { content: "\f148"}
+.blast-ItemCategory_Furnishing:before { content: "\f149"}
+.blast-ItemCategory_Materia:before { content: "\f150"}
+.blast-ItemCategory_Crystal:before { content: "\f151"}
+.blast-ItemCategory_Catalyst:before { content: "\f152"}
+.blast-ItemCategory_Miscellany:before { content: "\f153"}
+.blast-ItemCategory_Seasonal Miscellany:before { content: "\f154"}
+.blast-ItemCategory_Minion:before { content: "\f155"}
+.blast-ItemCategory_Triple Triad Card:before { content: "\f156"}
+.blast-ItemCategory_Soul Crystal:before { content: "\f157"}
+.blast-ItemCategory_Other:before { content: "\f159"}
+.blast-ItemCategory_Exterior Fixtures:before { content: "\f160"}
+.blast-ItemCategory_Interior Fixtures:before { content: "\f161"}
+.blast-ItemCategory_Tables:before { content: "\f162"}
+.blast-ItemCategory_Tabletop:before { content: "\f163"}
+.blast-ItemCategory_Furnishings:before { content: "\f164"}
+.blast-ItemCategory_Chairs and Beds:before { content: "\f165"}
+.blast-ItemCategory_Wallmounted:before { content: "\f166"}
+.blast-ItemCategory_Rug:before { content: "\f167"}
+.blast-ItemCategory_Outdoor Furnishings:before { content: "\f168"}
+.blast-ItemCategory_Airship:before { content: "\f169"}
+.blast-ItemCategory_DRK:before { content: "\f170"}
+.blast-ItemCategory_AST:before { content: "\f171"}
+.blast-ItemCategory_MCH:before { content: "\f172"}
+.blast-ItemCategory_Orchestrion Roll:before { content: "\f173"}
+.blast-ItemCategory_Gardening:before { content: "\f174"}
+.blast-ItemCategory_Painting:before { content: "\f175"}
+.blast-ItemCategory_RDM:before { content: "\f176"}
+.blast-ItemCategory_SAM:before { content: "\f177"}
+.blast-ItemCategory_SCH:before { content: "\f178"}
+.blast-item_category_085:before { content: "\f180"}
+.blast-ItemAll:before { content: "\f200"}
+.blast-Bag:before { content: "\f201"}
+.blast-ArmoryChest:before { content: "\f202"}
+.blast-Gil:before { content: "\f203"}
+.blast-Retainer:before { content: "\f204"}
+.blast-ChocoboStorage:before { content: "\f205"}
+.blast-ItemShard:before { content: "\f206"}
+.blast-TrashCan:before { content: "\f208"}
+.blast-Wallet:before { content: "\f209"}
+.blast-CharaChange:before { content: "\f210"}
+.blast-CommandIn:before { content: "\f211"}
+.blast-CommandChange:before { content: "\f212"}
+.blast-CommandAdd:before { content: "\f213"}
+.blast-MarketFilter:before { content: "\f214"}
+.blast-MarketSort:before { content: "\f215"}
+.blast-item_command_move_ac:before { content: "\f216"}
+.blast-item_command_merge:before { content: "\f218"}
+.blast-ListView:before { content: "\f219"}
+.blast-RoundArrowUp:before { content: "\f221"}
+.blast-RoundArrowDown:before { content: "\f222"}
+.blast-RoundArrowRight:before { content: "\f223"}
+.blast-TradeUp:before { content: "\f224"}
+.blast-TradeDown:before { content: "\f225"}
+.blast-item_storage_search:before { content: "\f226"}
+.blast-GlamoursBase:before { content: "\f231"}
+.blast-GlamoursColor:before { content: "\f232"}
+.blast-GlamoursNullBase:before { content: "\f233"}
+.blast-GlamoursNullColor:before { content: "\f234"}
+.blast-PaintBorder:before { content: "\f235"}
+.blast-PaintColor:before { content: "\f236"}
+.blast-PaintBorderLarge:before { content: "\f237"}
+.blast-PaintColorLarge:before { content: "\f238"}
+.blast-item_signature:before { content: "\f239"}
+.blast-item_stain_condition:before { content: "\f240"}
+.blast-StorageCharacter:before { content: "\f300"}
+.blast-SquareNo01:before { content: "\f301"}
+.blast-SquareNo02:before { content: "\f302"}
+.blast-SquareNo03:before { content: "\f303"}
+.blast-SquareNo04:before { content: "\f304"}
+.blast-SquareNo05:before { content: "\f305"}
+.blast-SquareNo06:before { content: "\f306"}
+.blast-SquareNo07:before { content: "\f307"}
+.blast-SquareNo08:before { content: "\f308"}
+.blast-SquareNo09:before { content: "\f309"}
+.blast-SquareNo10:before { content: "\f310"}
+.blast-ChocoboStorage1:before { content: "\f331"}
+.blast-ChocoboStorage2:before { content: "\f332"}
+.blast-CharacterEmpty:before { content: "\f341"}
+.blast-fellow_activity_00:before { content: "\f400"}
+.blast-fellow_activity_01:before { content: "\f401"}
+.blast-fellow_activity_02:before { content: "\f402"}
+.blast-fellow_activity_03:before { content: "\f403"}
+.blast-fellow_activity_04:before { content: "\f404"}
+.blast-fellow_activity_05:before { content: "\f405"}
+.blast-fellow_activity_06:before { content: "\f406"}
+.blast-fellow_activity_07:before { content: "\f407"}
+.blast-fellow_activity_08:before { content: "\f408"}
+.blast-fellow_activity_09:before { content: "\f409"}
+.blast-fellow_activity_10:before { content: "\f410"}
+.blast-fellow_activity_11:before { content: "\f411"}
+.blast-fellow_activity_12:before { content: "\f412"}
+.blast-fellow_activity_13:before { content: "\f413"}
+.blast-fellow_activity_14:before { content: "\f414"}
+.blast-fellow_activity_15:before { content: "\f415"}
+.blast-fellow_activity_16:before { content: "\f416"}
+.blast-fellow_activity_17:before { content: "\f417"}
+.blast-fellow_activity_18:before { content: "\f418"}
+.blast-fellow_activity_19:before { content: "\f419"}
+.blast-fellow_activity_20:before { content: "\f420"}
+.blast-fellow_activity_21:before { content: "\f421"}
+.blast-fellow_activity_22:before { content: "\f422"}
+.blast-fellow_emote_00:before { content: "\f500"}
+.blast-fellow_emote_01:before { content: "\f501"}
+.blast-fellow_emote_02:before { content: "\f502"}
+.blast-fellow_emote_03:before { content: "\f503"}
+.blast-fellow_emote_04:before { content: "\f504"}
+.blast-fellow_emote_05:before { content: "\f505"}
+.blast-fellow_emote_06:before { content: "\f506"}
+.blast-fellow_emote_07:before { content: "\f507"}
+.blast-reaction_emoji_category_00:before { content: "\f600"}
+.blast-reaction_emoji_category_01:before { content: "\f601"}
+.blast-reaction_emoji_category_02:before { content: "\f602"}
+.blast-reaction_emoji_category_03:before { content: "\f603"}
+.blast-reaction_emoji_category_04:before { content: "\f604"}
+.blast-reaction_emoji_category_05:before { content: "\f605"}
+.blast-reaction_emoji_category_06:before { content: "\f606"}
+.blast-reaction_emoji_category_07:before { content: "\f607"}
+.blast-reaction_emoji_category_08:before { content: "\f608"}
+.blast-reaction_emoji_category_09:before { content: "\f609"}
+.blast-reaction_emoji_category_10:before { content: "\f610"}
+
+    </style>
+</head>
+<body>
+<div class="row">
+    <div class="col icon-ref header">&nbsp;</div>
+    <div class="col header">Font Icon</div>
+    <div class="col header">SVG Image</div>
+    
+    </div>
+      <div class="row">
+        <div class="col icon-ref">app_address</div>
+        <div class="col"><i class="blast-app_address"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/app_address.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">app_friend</div>
+        <div class="col"><i class="blast-app_friend"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/app_friend.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">app_fc</div>
+        <div class="col"><i class="blast-app_fc"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/app_fc.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">app_ls</div>
+        <div class="col"><i class="blast-app_ls"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/app_ls.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">app_favorite</div>
+        <div class="col"><i class="blast-app_favorite"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/app_favorite.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">app_favorite_list</div>
+        <div class="col"><i class="blast-app_favorite_list"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/app_favorite_list.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">app_group</div>
+        <div class="col"><i class="blast-app_group"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/app_group.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">app_group_add</div>
+        <div class="col"><i class="blast-app_group_add"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/app_group_add.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">app_talk</div>
+        <div class="col"><i class="blast-app_talk"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/app_talk.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">app_character</div>
+        <div class="col"><i class="blast-app_character"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/app_character.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">app_character_add</div>
+        <div class="col"><i class="blast-app_character_add"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/app_character_add.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">app_character_info</div>
+        <div class="col"><i class="blast-app_character_info"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/app_character_info.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">app_mobile</div>
+        <div class="col"><i class="blast-app_mobile"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/app_mobile.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">CrossWorld</div>
+        <div class="col"><i class="blast-CrossWorld"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/CrossWorld.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">FFXIVMeteo</div>
+        <div class="col"><i class="blast-FFXIVMeteo"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/FFXIVMeteo.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">ViewMove</div>
+        <div class="col"><i class="blast-ViewMove"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/ViewMove.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">app_world_home</div>
+        <div class="col"><i class="blast-app_world_home"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/app_world_home.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">app_world_wanderer</div>
+        <div class="col"><i class="blast-app_world_wanderer"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/app_world_wanderer.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">app_block</div>
+        <div class="col"><i class="blast-app_block"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/app_block.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">app_block_list</div>
+        <div class="col"><i class="blast-app_block_list"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/app_block_list.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">app_black</div>
+        <div class="col"><i class="blast-app_black"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/app_black.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">app_black_list</div>
+        <div class="col"><i class="blast-app_black_list"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/app_black_list.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">NaviLeft</div>
+        <div class="col"><i class="blast-NaviLeft"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/NaviLeft.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">NaviRight</div>
+        <div class="col"><i class="blast-NaviRight"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/NaviRight.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">NaviUp</div>
+        <div class="col"><i class="blast-NaviUp"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/NaviUp.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">NaviBottom</div>
+        <div class="col"><i class="blast-NaviBottom"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/NaviBottom.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">NaviArrowLeft</div>
+        <div class="col"><i class="blast-NaviArrowLeft"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/NaviArrowLeft.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">NaviArrowRight</div>
+        <div class="col"><i class="blast-NaviArrowRight"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/NaviArrowRight.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">app_action_paging_prev</div>
+        <div class="col"><i class="blast-app_action_paging_prev"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/app_action_paging_prev.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">app_action_paging_next</div>
+        <div class="col"><i class="blast-app_action_paging_next"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/app_action_paging_next.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">NavigationClose</div>
+        <div class="col"><i class="blast-NavigationClose"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/NavigationClose.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">Add</div>
+        <div class="col"><i class="blast-Add"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/Add.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">Add</div>
+        <div class="col"><i class="blast-Add"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/Add.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">app_action_block_open</div>
+        <div class="col"><i class="blast-app_action_block_open"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/app_action_block_open.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">app_action_block_close</div>
+        <div class="col"><i class="blast-app_action_block_close"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/app_action_block_close.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">app_status_online</div>
+        <div class="col"><i class="blast-app_status_online"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/app_status_online.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">app_status_contents</div>
+        <div class="col"><i class="blast-app_status_contents"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/app_status_contents.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">app_status_loading</div>
+        <div class="col"><i class="blast-app_status_loading"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/app_status_loading.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">app_online_unknown</div>
+        <div class="col"><i class="blast-app_online_unknown"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/app_online_unknown.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">NaviMenu</div>
+        <div class="col"><i class="blast-NaviMenu"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/NaviMenu.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">app_navi_drawer</div>
+        <div class="col"><i class="blast-app_navi_drawer"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/app_navi_drawer.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">app_navi_paste</div>
+        <div class="col"><i class="blast-app_navi_paste"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/app_navi_paste.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">app_navi_menu_dot</div>
+        <div class="col"><i class="blast-app_navi_menu_dot"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/app_navi_menu_dot.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">app_navi_head</div>
+        <div class="col"><i class="blast-app_navi_head"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/app_navi_head.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">NaviSearch</div>
+        <div class="col"><i class="blast-NaviSearch"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/NaviSearch.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">NaviInputClear</div>
+        <div class="col"><i class="blast-NaviInputClear"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/NaviInputClear.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">NaviInputClear</div>
+        <div class="col"><i class="blast-NaviInputClear"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/NaviInputClear.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">app_drawer_setting</div>
+        <div class="col"><i class="blast-app_drawer_setting"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/app_drawer_setting.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">DrawerCustom</div>
+        <div class="col"><i class="blast-DrawerCustom"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/DrawerCustom.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">DrawerDelete</div>
+        <div class="col"><i class="blast-DrawerDelete"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/DrawerDelete.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">DrawerExit</div>
+        <div class="col"><i class="blast-DrawerExit"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/DrawerExit.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">app_drawer_sort_online</div>
+        <div class="col"><i class="blast-app_drawer_sort_online"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/app_drawer_sort_online.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">app_drawer_sort_user</div>
+        <div class="col"><i class="blast-app_drawer_sort_user"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/app_drawer_sort_user.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">app_drawer_character_change</div>
+        <div class="col"><i class="blast-app_drawer_character_change"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/app_drawer_character_change.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">ViewRefresh</div>
+        <div class="col"><i class="blast-ViewRefresh"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/ViewRefresh.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">ViewLoad</div>
+        <div class="col"><i class="blast-ViewLoad"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/ViewLoad.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">app_view_list</div>
+        <div class="col"><i class="blast-app_view_list"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/app_view_list.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">app_view_grid</div>
+        <div class="col"><i class="blast-app_view_grid"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/app_view_grid.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">ViewDetail</div>
+        <div class="col"><i class="blast-ViewDetail"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/ViewDetail.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">app_view_zoom</div>
+        <div class="col"><i class="blast-app_view_zoom"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/app_view_zoom.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">app_drawer_service</div>
+        <div class="col"><i class="blast-app_drawer_service"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/app_drawer_service.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">app_drawer_news</div>
+        <div class="col"><i class="blast-app_drawer_news"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/app_drawer_news.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">app_drawer_guide</div>
+        <div class="col"><i class="blast-app_drawer_guide"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/app_drawer_guide.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">app_drawer_qa</div>
+        <div class="col"><i class="blast-app_drawer_qa"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/app_drawer_qa.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">app_drawer_support</div>
+        <div class="col"><i class="blast-app_drawer_support"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/app_drawer_support.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">app_drawer_edb</div>
+        <div class="col"><i class="blast-app_drawer_edb"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/app_drawer_edb.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">app_drawer_game_help</div>
+        <div class="col"><i class="blast-app_drawer_game_help"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/app_drawer_game_help.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">app_drawer_patchnote</div>
+        <div class="col"><i class="blast-app_drawer_patchnote"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/app_drawer_patchnote.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">app_notification_topics</div>
+        <div class="col"><i class="blast-app_notification_topics"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/app_notification_topics.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">app_notification_notices</div>
+        <div class="col"><i class="blast-app_notification_notices"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/app_notification_notices.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">app_notification_maintenance</div>
+        <div class="col"><i class="blast-app_notification_maintenance"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/app_notification_maintenance.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">app_notification_updates</div>
+        <div class="col"><i class="blast-app_notification_updates"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/app_notification_updates.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">app_notification_status</div>
+        <div class="col"><i class="blast-app_notification_status"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/app_notification_status.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">Chat</div>
+        <div class="col"><i class="blast-Chat"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/Chat.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">app_chat_bg</div>
+        <div class="col"><i class="blast-app_chat_bg"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/app_chat_bg.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">app_chat_bg_trim</div>
+        <div class="col"><i class="blast-app_chat_bg_trim"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/app_chat_bg_trim.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">app_chat_photo</div>
+        <div class="col"><i class="blast-app_chat_photo"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/app_chat_photo.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">MessageSend</div>
+        <div class="col"><i class="blast-MessageSend"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/MessageSend.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">app_chat_stamp</div>
+        <div class="col"><i class="blast-app_chat_stamp"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/app_chat_stamp.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">app_reaction_template</div>
+        <div class="col"><i class="blast-app_reaction_template"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/app_reaction_template.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">app_reaction_emoji_add</div>
+        <div class="col"><i class="blast-app_reaction_emoji_add"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/app_reaction_emoji_add.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">app_reaction_template_add</div>
+        <div class="col"><i class="blast-app_reaction_template_add"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/app_reaction_template_add.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">app_reaction_list</div>
+        <div class="col"><i class="blast-app_reaction_list"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/app_reaction_list.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">ChatReadOk</div>
+        <div class="col"><i class="blast-ChatReadOk"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/ChatReadOk.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">ChatReadOk</div>
+        <div class="col"><i class="blast-ChatReadOk"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/ChatReadOk.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">ChatMute</div>
+        <div class="col"><i class="blast-ChatMute"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/ChatMute.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">ChatQuote</div>
+        <div class="col"><i class="blast-ChatQuote"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/ChatQuote.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">ChatReadHidden</div>
+        <div class="col"><i class="blast-ChatReadHidden"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/ChatReadHidden.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">ChatDeleted</div>
+        <div class="col"><i class="blast-ChatDeleted"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/ChatDeleted.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">app_chat_pinned</div>
+        <div class="col"><i class="blast-app_chat_pinned"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/app_chat_pinned.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">app_fc_chat_feature2</div>
+        <div class="col"><i class="blast-app_fc_chat_feature2"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/app_fc_chat_feature2.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">app_fellow</div>
+        <div class="col"><i class="blast-app_fellow"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/app_fellow.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">app_fellow_search</div>
+        <div class="col"><i class="blast-app_fellow_search"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/app_fellow_search.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">app_fellow_detail</div>
+        <div class="col"><i class="blast-app_fellow_detail"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/app_fellow_detail.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">app_fellow_board</div>
+        <div class="col"><i class="blast-app_fellow_board"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/app_fellow_board.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">app_fellow_member</div>
+        <div class="col"><i class="blast-app_fellow_member"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/app_fellow_member.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">app_fellow_member_master</div>
+        <div class="col"><i class="blast-app_fellow_member_master"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/app_fellow_member_master.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">app_fellow_member_admin</div>
+        <div class="col"><i class="blast-app_fellow_member_admin"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/app_fellow_member_admin.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">app_fellow_manage_master</div>
+        <div class="col"><i class="blast-app_fellow_manage_master"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/app_fellow_manage_master.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">app_fellow_manage_recruiter</div>
+        <div class="col"><i class="blast-app_fellow_manage_recruiter"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/app_fellow_manage_recruiter.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">app_fellow_topic</div>
+        <div class="col"><i class="blast-app_fellow_topic"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/app_fellow_topic.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">app_fellow_question</div>
+        <div class="col"><i class="blast-app_fellow_question"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/app_fellow_question.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">app_fellow_memo</div>
+        <div class="col"><i class="blast-app_fellow_memo"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/app_fellow_memo.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">app_fellow_activity</div>
+        <div class="col"><i class="blast-app_fellow_activity"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/app_fellow_activity.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">app_fellow_question_active</div>
+        <div class="col"><i class="blast-app_fellow_question_active"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/app_fellow_question_active.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">app_fellow_question_none</div>
+        <div class="col"><i class="blast-app_fellow_question_none"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/app_fellow_question_none.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">app_fellow_question_vote</div>
+        <div class="col"><i class="blast-app_fellow_question_vote"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/app_fellow_question_vote.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">app_fellow_question_most</div>
+        <div class="col"><i class="blast-app_fellow_question_most"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/app_fellow_question_most.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">app_fellow_recruit_joined</div>
+        <div class="col"><i class="blast-app_fellow_recruit_joined"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/app_fellow_recruit_joined.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">app_fellow_recruit_message</div>
+        <div class="col"><i class="blast-app_fellow_recruit_message"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/app_fellow_recruit_message.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">app_fellow_recruit_info</div>
+        <div class="col"><i class="blast-app_fellow_recruit_info"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/app_fellow_recruit_info.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">app_fellow_recruit_language</div>
+        <div class="col"><i class="blast-app_fellow_recruit_language"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/app_fellow_recruit_language.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">Schedule</div>
+        <div class="col"><i class="blast-Schedule"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/Schedule.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">ScheduleAdd</div>
+        <div class="col"><i class="blast-ScheduleAdd"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/ScheduleAdd.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">ScheduleCancel</div>
+        <div class="col"><i class="blast-ScheduleCancel"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/ScheduleCancel.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">ScheduleTime</div>
+        <div class="col"><i class="blast-ScheduleTime"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/ScheduleTime.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">ScheduleDetails</div>
+        <div class="col"><i class="blast-ScheduleDetails"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/ScheduleDetails.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">ScheduleMember</div>
+        <div class="col"><i class="blast-ScheduleMember"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/ScheduleMember.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">ScheduleHistory</div>
+        <div class="col"><i class="blast-ScheduleHistory"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/ScheduleHistory.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">ScheduleHistory</div>
+        <div class="col"><i class="blast-ScheduleHistory"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/ScheduleHistory.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">ScheduleShare</div>
+        <div class="col"><i class="blast-ScheduleShare"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/ScheduleShare.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">Leader</div>
+        <div class="col"><i class="blast-Leader"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/Leader.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">NotificationOn</div>
+        <div class="col"><i class="blast-NotificationOn"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/NotificationOn.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">NotificationOff</div>
+        <div class="col"><i class="blast-NotificationOff"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/NotificationOff.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">ScheduleAlerm</div>
+        <div class="col"><i class="blast-ScheduleAlerm"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/ScheduleAlerm.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">app_schedule_repeat_parent</div>
+        <div class="col"><i class="blast-app_schedule_repeat_parent"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/app_schedule_repeat_parent.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">app_schedule_repeat_child</div>
+        <div class="col"><i class="blast-app_schedule_repeat_child"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/app_schedule_repeat_child.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">app_schedule_single</div>
+        <div class="col"><i class="blast-app_schedule_single"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/app_schedule_single.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">CheckBoxOff</div>
+        <div class="col"><i class="blast-CheckBoxOff"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/CheckBoxOff.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">CheckBoxOn</div>
+        <div class="col"><i class="blast-CheckBoxOn"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/CheckBoxOn.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">CheckBoxClear</div>
+        <div class="col"><i class="blast-CheckBoxClear"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/CheckBoxClear.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">RadioButtonOff</div>
+        <div class="col"><i class="blast-RadioButtonOff"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/RadioButtonOff.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">RadioButtonOn</div>
+        <div class="col"><i class="blast-RadioButtonOn"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/RadioButtonOn.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">FormEdit</div>
+        <div class="col"><i class="blast-FormEdit"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/FormEdit.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">CopyPaste</div>
+        <div class="col"><i class="blast-CopyPaste"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/CopyPaste.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">ItemBuyBack</div>
+        <div class="col"><i class="blast-ItemBuyBack"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/ItemBuyBack.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">ItemBuyBack</div>
+        <div class="col"><i class="blast-ItemBuyBack"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/ItemBuyBack.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">app_item_merge_duplicates</div>
+        <div class="col"><i class="blast-app_item_merge_duplicates"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/app_item_merge_duplicates.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">Market</div>
+        <div class="col"><i class="blast-Market"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/Market.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">MarketLimit</div>
+        <div class="col"><i class="blast-MarketLimit"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/MarketLimit.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">MarketPurchase</div>
+        <div class="col"><i class="blast-MarketPurchase"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/MarketPurchase.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">app_market_exhibit</div>
+        <div class="col"><i class="blast-app_market_exhibit"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/app_market_exhibit.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">app_market_notification_alert</div>
+        <div class="col"><i class="blast-app_market_notification_alert"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/app_market_notification_alert.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">app_market_filter_acquired</div>
+        <div class="col"><i class="blast-app_market_filter_acquired"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/app_market_filter_acquired.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">app_market_checker_trend_up</div>
+        <div class="col"><i class="blast-app_market_checker_trend_up"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/app_market_checker_trend_up.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">app_market_checker_trend_down</div>
+        <div class="col"><i class="blast-app_market_checker_trend_down"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/app_market_checker_trend_down.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">app_market_checker_trend_flat</div>
+        <div class="col"><i class="blast-app_market_checker_trend_flat"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/app_market_checker_trend_flat.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">app_venture</div>
+        <div class="col"><i class="blast-app_venture"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/app_venture.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">app_venture_target</div>
+        <div class="col"><i class="blast-app_venture_target"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/app_venture_target.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">app_config_share</div>
+        <div class="col"><i class="blast-app_config_share"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/app_config_share.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">app_config_share_data</div>
+        <div class="col"><i class="blast-app_config_share_data"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/app_config_share_data.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">app_config_share_passkey</div>
+        <div class="col"><i class="blast-app_config_share_passkey"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/app_config_share_passkey.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">PaymentCoin</div>
+        <div class="col"><i class="blast-PaymentCoin"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/PaymentCoin.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">app_market_purchase</div>
+        <div class="col"><i class="blast-app_market_purchase"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/app_market_purchase.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">app_payment_symbol</div>
+        <div class="col"><i class="blast-app_payment_symbol"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/app_payment_symbol.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">app_home_menu_community</div>
+        <div class="col"><i class="blast-app_home_menu_community"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/app_home_menu_community.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">app_home_menu_schedule</div>
+        <div class="col"><i class="blast-app_home_menu_schedule"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/app_home_menu_schedule.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">app_home_menu_address</div>
+        <div class="col"><i class="blast-app_home_menu_address"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/app_home_menu_address.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">app_home_menu_inventory</div>
+        <div class="col"><i class="blast-app_home_menu_inventory"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/app_home_menu_inventory.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">app_home_menu_market_exhibit</div>
+        <div class="col"><i class="blast-app_home_menu_market_exhibit"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/app_home_menu_market_exhibit.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">app_home_menu_market_purchase</div>
+        <div class="col"><i class="blast-app_home_menu_market_purchase"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/app_home_menu_market_purchase.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">app_home_command_ok</div>
+        <div class="col"><i class="blast-app_home_command_ok"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/app_home_command_ok.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">app_home_command_ng</div>
+        <div class="col"><i class="blast-app_home_command_ng"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/app_home_command_ng.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">app_home_command_limit</div>
+        <div class="col"><i class="blast-app_home_command_limit"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/app_home_command_limit.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">app_home_command_view</div>
+        <div class="col"><i class="blast-app_home_command_view"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/app_home_command_view.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">app_home_custom</div>
+        <div class="col"><i class="blast-app_home_custom"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/app_home_custom.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">app_home_setting_style</div>
+        <div class="col"><i class="blast-app_home_setting_style"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/app_home_setting_style.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">app_home_setting_text</div>
+        <div class="col"><i class="blast-app_home_setting_text"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/app_home_setting_text.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">app_home_setting_menu</div>
+        <div class="col"><i class="blast-app_home_setting_menu"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/app_home_setting_menu.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">SymbolAlert</div>
+        <div class="col"><i class="blast-SymbolAlert"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/SymbolAlert.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">SymbolQuestion</div>
+        <div class="col"><i class="blast-SymbolQuestion"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/SymbolQuestion.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">SymbolCheck</div>
+        <div class="col"><i class="blast-SymbolCheck"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/SymbolCheck.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">SymbolCross</div>
+        <div class="col"><i class="blast-SymbolCross"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/SymbolCross.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">SymbolMail</div>
+        <div class="col"><i class="blast-SymbolMail"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/SymbolMail.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">SymbolLock</div>
+        <div class="col"><i class="blast-SymbolLock"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/SymbolLock.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">ExternalLink</div>
+        <div class="col"><i class="blast-ExternalLink"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/ExternalLink.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">SymbolAdd</div>
+        <div class="col"><i class="blast-SymbolAdd"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/SymbolAdd.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">SquareBoxAlert</div>
+        <div class="col"><i class="blast-SquareBoxAlert"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/SquareBoxAlert.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">SquareBoxQuestion</div>
+        <div class="col"><i class="blast-SquareBoxQuestion"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/SquareBoxQuestion.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">SquareBoxCheck</div>
+        <div class="col"><i class="blast-SquareBoxCheck"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/SquareBoxCheck.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">SquareBoxCross</div>
+        <div class="col"><i class="blast-SquareBoxCross"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/SquareBoxCross.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">TriangleBoxAlert</div>
+        <div class="col"><i class="blast-TriangleBoxAlert"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/TriangleBoxAlert.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">app_symbol_alert_triangle_outline</div>
+        <div class="col"><i class="blast-app_symbol_alert_triangle_outline"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/app_symbol_alert_triangle_outline.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">SquareFrameCheck</div>
+        <div class="col"><i class="blast-SquareFrameCheck"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/SquareFrameCheck.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">SymbolInformation</div>
+        <div class="col"><i class="blast-SymbolInformation"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/SymbolInformation.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">app_symbol_info_circle</div>
+        <div class="col"><i class="blast-app_symbol_info_circle"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/app_symbol_info_circle.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">app_symbol_check_circle</div>
+        <div class="col"><i class="blast-app_symbol_check_circle"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/app_symbol_check_circle.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">SymbolMamet</div>
+        <div class="col"><i class="blast-SymbolMamet"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/SymbolMamet.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">SymbolMoogle</div>
+        <div class="col"><i class="blast-SymbolMoogle"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/SymbolMoogle.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">SymbolAlarmClock</div>
+        <div class="col"><i class="blast-SymbolAlarmClock"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/SymbolAlarmClock.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">app_symbol_dc</div>
+        <div class="col"><i class="blast-app_symbol_dc"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/app_symbol_dc.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">app_symbol_sound_play</div>
+        <div class="col"><i class="blast-app_symbol_sound_play"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/app_symbol_sound_play.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">app_symbol_sound_stop</div>
+        <div class="col"><i class="blast-app_symbol_sound_stop"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/app_symbol_sound_stop.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">app_symbol_hourglass</div>
+        <div class="col"><i class="blast-app_symbol_hourglass"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/app_symbol_hourglass.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">class_job_001</div>
+        <div class="col"><i class="blast-class_job_001"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/class_job_001.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">class_job_002</div>
+        <div class="col"><i class="blast-class_job_002"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/class_job_002.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">class_job_003</div>
+        <div class="col"><i class="blast-class_job_003"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/class_job_003.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">class_job_004</div>
+        <div class="col"><i class="blast-class_job_004"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/class_job_004.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">class_job_005</div>
+        <div class="col"><i class="blast-class_job_005"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/class_job_005.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">class_job_006</div>
+        <div class="col"><i class="blast-class_job_006"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/class_job_006.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">class_job_007</div>
+        <div class="col"><i class="blast-class_job_007"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/class_job_007.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">class_job_008</div>
+        <div class="col"><i class="blast-class_job_008"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/class_job_008.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">class_job_009</div>
+        <div class="col"><i class="blast-class_job_009"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/class_job_009.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">class_job_010</div>
+        <div class="col"><i class="blast-class_job_010"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/class_job_010.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">class_job_011</div>
+        <div class="col"><i class="blast-class_job_011"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/class_job_011.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">class_job_012</div>
+        <div class="col"><i class="blast-class_job_012"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/class_job_012.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">class_job_013</div>
+        <div class="col"><i class="blast-class_job_013"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/class_job_013.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">class_job_014</div>
+        <div class="col"><i class="blast-class_job_014"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/class_job_014.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">class_job_015</div>
+        <div class="col"><i class="blast-class_job_015"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/class_job_015.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">class_job_016</div>
+        <div class="col"><i class="blast-class_job_016"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/class_job_016.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">class_job_017</div>
+        <div class="col"><i class="blast-class_job_017"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/class_job_017.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">class_job_018</div>
+        <div class="col"><i class="blast-class_job_018"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/class_job_018.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">class_job_019</div>
+        <div class="col"><i class="blast-class_job_019"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/class_job_019.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">class_job_020</div>
+        <div class="col"><i class="blast-class_job_020"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/class_job_020.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">class_job_021</div>
+        <div class="col"><i class="blast-class_job_021"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/class_job_021.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">class_job_022</div>
+        <div class="col"><i class="blast-class_job_022"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/class_job_022.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">class_job_023</div>
+        <div class="col"><i class="blast-class_job_023"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/class_job_023.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">class_job_024</div>
+        <div class="col"><i class="blast-class_job_024"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/class_job_024.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">class_job_025</div>
+        <div class="col"><i class="blast-class_job_025"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/class_job_025.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">class_job_026</div>
+        <div class="col"><i class="blast-class_job_026"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/class_job_026.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">class_job_027</div>
+        <div class="col"><i class="blast-class_job_027"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/class_job_027.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">class_job_028</div>
+        <div class="col"><i class="blast-class_job_028"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/class_job_028.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">class_job_029</div>
+        <div class="col"><i class="blast-class_job_029"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/class_job_029.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">class_job_030</div>
+        <div class="col"><i class="blast-class_job_030"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/class_job_030.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">class_job_031</div>
+        <div class="col"><i class="blast-class_job_031"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/class_job_031.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">class_job_032</div>
+        <div class="col"><i class="blast-class_job_032"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/class_job_032.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">class_job_033</div>
+        <div class="col"><i class="blast-class_job_033"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/class_job_033.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">class_job_034</div>
+        <div class="col"><i class="blast-class_job_034"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/class_job_034.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">class_job_035</div>
+        <div class="col"><i class="blast-class_job_035"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/class_job_035.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">class_job_036</div>
+        <div class="col"><i class="blast-class_job_036"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/class_job_036.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">class_job_037</div>
+        <div class="col"><i class="blast-class_job_037"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/class_job_037.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">class_job_038</div>
+        <div class="col"><i class="blast-class_job_038"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/class_job_038.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">class_job_039</div>
+        <div class="col"><i class="blast-class_job_039"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/class_job_039.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">class_job_040</div>
+        <div class="col"><i class="blast-class_job_040"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/class_job_040.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">class_job_041</div>
+        <div class="col"><i class="blast-class_job_041"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/class_job_041.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">class_job_042</div>
+        <div class="col"><i class="blast-class_job_042"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/class_job_042.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">Armoury_MainArm</div>
+        <div class="col"><i class="blast-Armoury_MainArm"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/Armoury_MainArm.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">Armoury_SubArm</div>
+        <div class="col"><i class="blast-Armoury_SubArm"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/Armoury_SubArm.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">Armoury_Head</div>
+        <div class="col"><i class="blast-Armoury_Head"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/Armoury_Head.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">Armoury_Head</div>
+        <div class="col"><i class="blast-Armoury_Head"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/Armoury_Head.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">Armoury_Body</div>
+        <div class="col"><i class="blast-Armoury_Body"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/Armoury_Body.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">Armoury_Body</div>
+        <div class="col"><i class="blast-Armoury_Body"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/Armoury_Body.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">Armoury_Hands</div>
+        <div class="col"><i class="blast-Armoury_Hands"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/Armoury_Hands.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">Armoury_Hands</div>
+        <div class="col"><i class="blast-Armoury_Hands"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/Armoury_Hands.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">Armoury_Waist</div>
+        <div class="col"><i class="blast-Armoury_Waist"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/Armoury_Waist.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">Armoury_Waist</div>
+        <div class="col"><i class="blast-Armoury_Waist"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/Armoury_Waist.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">Armoury_Legs</div>
+        <div class="col"><i class="blast-Armoury_Legs"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/Armoury_Legs.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">Armoury_Legs</div>
+        <div class="col"><i class="blast-Armoury_Legs"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/Armoury_Legs.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">Armoury_Feet</div>
+        <div class="col"><i class="blast-Armoury_Feet"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/Armoury_Feet.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">Armoury_Feet</div>
+        <div class="col"><i class="blast-Armoury_Feet"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/Armoury_Feet.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">Armoury_Earrings</div>
+        <div class="col"><i class="blast-Armoury_Earrings"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/Armoury_Earrings.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">Armoury_Earrings</div>
+        <div class="col"><i class="blast-Armoury_Earrings"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/Armoury_Earrings.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">Armoury_Necklace</div>
+        <div class="col"><i class="blast-Armoury_Necklace"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/Armoury_Necklace.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">Armoury_Necklace</div>
+        <div class="col"><i class="blast-Armoury_Necklace"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/Armoury_Necklace.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">Armoury_Bracelets</div>
+        <div class="col"><i class="blast-Armoury_Bracelets"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/Armoury_Bracelets.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">Armoury_Bracelets</div>
+        <div class="col"><i class="blast-Armoury_Bracelets"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/Armoury_Bracelets.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">Armoury_Ring</div>
+        <div class="col"><i class="blast-Armoury_Ring"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/Armoury_Ring.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">Armoury_Ring</div>
+        <div class="col"><i class="blast-Armoury_Ring"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/Armoury_Ring.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">Armoury_SoulCrystal</div>
+        <div class="col"><i class="blast-Armoury_SoulCrystal"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/Armoury_SoulCrystal.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">ItemCategory_PGL</div>
+        <div class="col"><i class="blast-ItemCategory_PGL"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/ItemCategory_PGL.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">ItemCategory_GLA</div>
+        <div class="col"><i class="blast-ItemCategory_GLA"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/ItemCategory_GLA.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">ItemCategory_MRD</div>
+        <div class="col"><i class="blast-ItemCategory_MRD"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/ItemCategory_MRD.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">ItemCategory_LNC</div>
+        <div class="col"><i class="blast-ItemCategory_LNC"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/ItemCategory_LNC.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">ItemCategory_ARC</div>
+        <div class="col"><i class="blast-ItemCategory_ARC"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/ItemCategory_ARC.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">ItemCategory_ROG</div>
+        <div class="col"><i class="blast-ItemCategory_ROG"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/ItemCategory_ROG.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">ItemCategory_CNJ</div>
+        <div class="col"><i class="blast-ItemCategory_CNJ"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/ItemCategory_CNJ.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">ItemCategory_THM</div>
+        <div class="col"><i class="blast-ItemCategory_THM"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/ItemCategory_THM.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">ItemCategory_ACN</div>
+        <div class="col"><i class="blast-ItemCategory_ACN"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/ItemCategory_ACN.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">ItemCategory_Shield</div>
+        <div class="col"><i class="blast-ItemCategory_Shield"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/ItemCategory_Shield.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">ItemCategory_CRP</div>
+        <div class="col"><i class="blast-ItemCategory_CRP"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/ItemCategory_CRP.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">ItemCategory_CRP</div>
+        <div class="col"><i class="blast-ItemCategory_CRP"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/ItemCategory_CRP.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">ItemCategory_BSM</div>
+        <div class="col"><i class="blast-ItemCategory_BSM"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/ItemCategory_BSM.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">ItemCategory_BSM</div>
+        <div class="col"><i class="blast-ItemCategory_BSM"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/ItemCategory_BSM.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">ItemCategory_ARM</div>
+        <div class="col"><i class="blast-ItemCategory_ARM"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/ItemCategory_ARM.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">ItemCategory_GSM</div>
+        <div class="col"><i class="blast-ItemCategory_GSM"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/ItemCategory_GSM.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">ItemCategory_LTW</div>
+        <div class="col"><i class="blast-ItemCategory_LTW"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/ItemCategory_LTW.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">ItemCategory_LTW</div>
+        <div class="col"><i class="blast-ItemCategory_LTW"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/ItemCategory_LTW.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">ItemCategory_WVR</div>
+        <div class="col"><i class="blast-ItemCategory_WVR"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/ItemCategory_WVR.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">ItemCategory_WVR</div>
+        <div class="col"><i class="blast-ItemCategory_WVR"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/ItemCategory_WVR.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">ItemCategory_ALC</div>
+        <div class="col"><i class="blast-ItemCategory_ALC"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/ItemCategory_ALC.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">ItemCategory_ALC</div>
+        <div class="col"><i class="blast-ItemCategory_ALC"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/ItemCategory_ALC.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">ItemCategory_CUL</div>
+        <div class="col"><i class="blast-ItemCategory_CUL"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/ItemCategory_CUL.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">ItemCategory_CUL</div>
+        <div class="col"><i class="blast-ItemCategory_CUL"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/ItemCategory_CUL.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">ItemCategory_MIN</div>
+        <div class="col"><i class="blast-ItemCategory_MIN"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/ItemCategory_MIN.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">ItemCategory_MIN</div>
+        <div class="col"><i class="blast-ItemCategory_MIN"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/ItemCategory_MIN.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">ItemCategory_BTN</div>
+        <div class="col"><i class="blast-ItemCategory_BTN"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/ItemCategory_BTN.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">ItemCategory_fisher</div>
+        <div class="col"><i class="blast-ItemCategory_fisher"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/ItemCategory_fisher.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">ItemCategory_fisher</div>
+        <div class="col"><i class="blast-ItemCategory_fisher"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/ItemCategory_fisher.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">ItemCategory_Fishing Tackle</div>
+        <div class="col"><i class="blast-ItemCategory_Fishing Tackle"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/ItemCategory_Fishing Tackle.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">ItemCategory_Medicine</div>
+        <div class="col"><i class="blast-ItemCategory_Medicine"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/ItemCategory_Medicine.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">ItemCategory_Bone</div>
+        <div class="col"><i class="blast-ItemCategory_Bone"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/ItemCategory_Bone.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">ItemCategory_Meal</div>
+        <div class="col"><i class="blast-ItemCategory_Meal"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/ItemCategory_Meal.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">ItemCategory_Dye</div>
+        <div class="col"><i class="blast-ItemCategory_Dye"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/ItemCategory_Dye.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">ItemCategory_Part</div>
+        <div class="col"><i class="blast-ItemCategory_Part"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/ItemCategory_Part.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">ItemCategory_Furnishing</div>
+        <div class="col"><i class="blast-ItemCategory_Furnishing"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/ItemCategory_Furnishing.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">ItemCategory_Materia</div>
+        <div class="col"><i class="blast-ItemCategory_Materia"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/ItemCategory_Materia.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">ItemCategory_Crystal</div>
+        <div class="col"><i class="blast-ItemCategory_Crystal"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/ItemCategory_Crystal.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">ItemCategory_Catalyst</div>
+        <div class="col"><i class="blast-ItemCategory_Catalyst"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/ItemCategory_Catalyst.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">ItemCategory_Miscellany</div>
+        <div class="col"><i class="blast-ItemCategory_Miscellany"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/ItemCategory_Miscellany.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">ItemCategory_Seasonal Miscellany</div>
+        <div class="col"><i class="blast-ItemCategory_Seasonal Miscellany"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/ItemCategory_Seasonal Miscellany.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">ItemCategory_Minion</div>
+        <div class="col"><i class="blast-ItemCategory_Minion"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/ItemCategory_Minion.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">ItemCategory_Triple Triad Card</div>
+        <div class="col"><i class="blast-ItemCategory_Triple Triad Card"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/ItemCategory_Triple Triad Card.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">ItemCategory_Soul Crystal</div>
+        <div class="col"><i class="blast-ItemCategory_Soul Crystal"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/ItemCategory_Soul Crystal.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">ItemCategory_Other</div>
+        <div class="col"><i class="blast-ItemCategory_Other"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/ItemCategory_Other.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">ItemCategory_Exterior Fixtures</div>
+        <div class="col"><i class="blast-ItemCategory_Exterior Fixtures"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/ItemCategory_Exterior Fixtures.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">ItemCategory_Interior Fixtures</div>
+        <div class="col"><i class="blast-ItemCategory_Interior Fixtures"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/ItemCategory_Interior Fixtures.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">ItemCategory_Tables</div>
+        <div class="col"><i class="blast-ItemCategory_Tables"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/ItemCategory_Tables.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">ItemCategory_Tabletop</div>
+        <div class="col"><i class="blast-ItemCategory_Tabletop"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/ItemCategory_Tabletop.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">ItemCategory_Furnishings</div>
+        <div class="col"><i class="blast-ItemCategory_Furnishings"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/ItemCategory_Furnishings.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">ItemCategory_Chairs and Beds</div>
+        <div class="col"><i class="blast-ItemCategory_Chairs and Beds"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/ItemCategory_Chairs and Beds.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">ItemCategory_Wallmounted</div>
+        <div class="col"><i class="blast-ItemCategory_Wallmounted"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/ItemCategory_Wallmounted.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">ItemCategory_Rug</div>
+        <div class="col"><i class="blast-ItemCategory_Rug"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/ItemCategory_Rug.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">ItemCategory_Outdoor Furnishings</div>
+        <div class="col"><i class="blast-ItemCategory_Outdoor Furnishings"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/ItemCategory_Outdoor Furnishings.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">ItemCategory_Airship</div>
+        <div class="col"><i class="blast-ItemCategory_Airship"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/ItemCategory_Airship.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">ItemCategory_DRK</div>
+        <div class="col"><i class="blast-ItemCategory_DRK"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/ItemCategory_DRK.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">ItemCategory_AST</div>
+        <div class="col"><i class="blast-ItemCategory_AST"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/ItemCategory_AST.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">ItemCategory_MCH</div>
+        <div class="col"><i class="blast-ItemCategory_MCH"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/ItemCategory_MCH.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">ItemCategory_Orchestrion Roll</div>
+        <div class="col"><i class="blast-ItemCategory_Orchestrion Roll"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/ItemCategory_Orchestrion Roll.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">ItemCategory_Gardening</div>
+        <div class="col"><i class="blast-ItemCategory_Gardening"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/ItemCategory_Gardening.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">ItemCategory_Painting</div>
+        <div class="col"><i class="blast-ItemCategory_Painting"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/ItemCategory_Painting.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">ItemCategory_RDM</div>
+        <div class="col"><i class="blast-ItemCategory_RDM"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/ItemCategory_RDM.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">ItemCategory_SAM</div>
+        <div class="col"><i class="blast-ItemCategory_SAM"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/ItemCategory_SAM.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">ItemCategory_SCH</div>
+        <div class="col"><i class="blast-ItemCategory_SCH"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/ItemCategory_SCH.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">item_category_085</div>
+        <div class="col"><i class="blast-item_category_085"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/item_category_085.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">ItemAll</div>
+        <div class="col"><i class="blast-ItemAll"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/ItemAll.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">Bag</div>
+        <div class="col"><i class="blast-Bag"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/Bag.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">ArmoryChest</div>
+        <div class="col"><i class="blast-ArmoryChest"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/ArmoryChest.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">Gil</div>
+        <div class="col"><i class="blast-Gil"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/Gil.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">Retainer</div>
+        <div class="col"><i class="blast-Retainer"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/Retainer.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">ChocoboStorage</div>
+        <div class="col"><i class="blast-ChocoboStorage"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/ChocoboStorage.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">ItemShard</div>
+        <div class="col"><i class="blast-ItemShard"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/ItemShard.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">TrashCan</div>
+        <div class="col"><i class="blast-TrashCan"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/TrashCan.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">Wallet</div>
+        <div class="col"><i class="blast-Wallet"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/Wallet.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">CharaChange</div>
+        <div class="col"><i class="blast-CharaChange"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/CharaChange.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">CommandIn</div>
+        <div class="col"><i class="blast-CommandIn"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/CommandIn.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">CommandChange</div>
+        <div class="col"><i class="blast-CommandChange"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/CommandChange.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">CommandAdd</div>
+        <div class="col"><i class="blast-CommandAdd"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/CommandAdd.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">MarketFilter</div>
+        <div class="col"><i class="blast-MarketFilter"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/MarketFilter.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">MarketSort</div>
+        <div class="col"><i class="blast-MarketSort"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/MarketSort.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">item_command_move_ac</div>
+        <div class="col"><i class="blast-item_command_move_ac"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/item_command_move_ac.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">item_command_merge</div>
+        <div class="col"><i class="blast-item_command_merge"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/item_command_merge.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">ListView</div>
+        <div class="col"><i class="blast-ListView"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/ListView.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">RoundArrowUp</div>
+        <div class="col"><i class="blast-RoundArrowUp"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/RoundArrowUp.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">RoundArrowDown</div>
+        <div class="col"><i class="blast-RoundArrowDown"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/RoundArrowDown.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">RoundArrowRight</div>
+        <div class="col"><i class="blast-RoundArrowRight"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/RoundArrowRight.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">TradeUp</div>
+        <div class="col"><i class="blast-TradeUp"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/TradeUp.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">TradeDown</div>
+        <div class="col"><i class="blast-TradeDown"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/TradeDown.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">item_storage_search</div>
+        <div class="col"><i class="blast-item_storage_search"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/item_storage_search.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">GlamoursBase</div>
+        <div class="col"><i class="blast-GlamoursBase"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/GlamoursBase.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">GlamoursColor</div>
+        <div class="col"><i class="blast-GlamoursColor"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/GlamoursColor.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">GlamoursNullBase</div>
+        <div class="col"><i class="blast-GlamoursNullBase"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/GlamoursNullBase.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">GlamoursNullColor</div>
+        <div class="col"><i class="blast-GlamoursNullColor"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/GlamoursNullColor.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">PaintBorder</div>
+        <div class="col"><i class="blast-PaintBorder"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/PaintBorder.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">PaintColor</div>
+        <div class="col"><i class="blast-PaintColor"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/PaintColor.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">PaintBorderLarge</div>
+        <div class="col"><i class="blast-PaintBorderLarge"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/PaintBorderLarge.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">PaintColorLarge</div>
+        <div class="col"><i class="blast-PaintColorLarge"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/PaintColorLarge.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">item_signature</div>
+        <div class="col"><i class="blast-item_signature"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/item_signature.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">item_stain_condition</div>
+        <div class="col"><i class="blast-item_stain_condition"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/item_stain_condition.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">StorageCharacter</div>
+        <div class="col"><i class="blast-StorageCharacter"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/StorageCharacter.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">SquareNo01</div>
+        <div class="col"><i class="blast-SquareNo01"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/SquareNo01.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">SquareNo02</div>
+        <div class="col"><i class="blast-SquareNo02"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/SquareNo02.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">SquareNo03</div>
+        <div class="col"><i class="blast-SquareNo03"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/SquareNo03.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">SquareNo04</div>
+        <div class="col"><i class="blast-SquareNo04"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/SquareNo04.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">SquareNo05</div>
+        <div class="col"><i class="blast-SquareNo05"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/SquareNo05.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">SquareNo06</div>
+        <div class="col"><i class="blast-SquareNo06"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/SquareNo06.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">SquareNo07</div>
+        <div class="col"><i class="blast-SquareNo07"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/SquareNo07.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">SquareNo08</div>
+        <div class="col"><i class="blast-SquareNo08"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/SquareNo08.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">SquareNo09</div>
+        <div class="col"><i class="blast-SquareNo09"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/SquareNo09.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">SquareNo10</div>
+        <div class="col"><i class="blast-SquareNo10"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/SquareNo10.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">ChocoboStorage1</div>
+        <div class="col"><i class="blast-ChocoboStorage1"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/ChocoboStorage1.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">ChocoboStorage2</div>
+        <div class="col"><i class="blast-ChocoboStorage2"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/ChocoboStorage2.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">CharacterEmpty</div>
+        <div class="col"><i class="blast-CharacterEmpty"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/CharacterEmpty.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">fellow_activity_00</div>
+        <div class="col"><i class="blast-fellow_activity_00"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/fellow_activity_00.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">fellow_activity_01</div>
+        <div class="col"><i class="blast-fellow_activity_01"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/fellow_activity_01.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">fellow_activity_02</div>
+        <div class="col"><i class="blast-fellow_activity_02"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/fellow_activity_02.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">fellow_activity_03</div>
+        <div class="col"><i class="blast-fellow_activity_03"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/fellow_activity_03.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">fellow_activity_04</div>
+        <div class="col"><i class="blast-fellow_activity_04"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/fellow_activity_04.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">fellow_activity_05</div>
+        <div class="col"><i class="blast-fellow_activity_05"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/fellow_activity_05.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">fellow_activity_06</div>
+        <div class="col"><i class="blast-fellow_activity_06"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/fellow_activity_06.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">fellow_activity_07</div>
+        <div class="col"><i class="blast-fellow_activity_07"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/fellow_activity_07.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">fellow_activity_08</div>
+        <div class="col"><i class="blast-fellow_activity_08"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/fellow_activity_08.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">fellow_activity_09</div>
+        <div class="col"><i class="blast-fellow_activity_09"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/fellow_activity_09.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">fellow_activity_10</div>
+        <div class="col"><i class="blast-fellow_activity_10"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/fellow_activity_10.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">fellow_activity_11</div>
+        <div class="col"><i class="blast-fellow_activity_11"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/fellow_activity_11.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">fellow_activity_12</div>
+        <div class="col"><i class="blast-fellow_activity_12"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/fellow_activity_12.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">fellow_activity_13</div>
+        <div class="col"><i class="blast-fellow_activity_13"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/fellow_activity_13.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">fellow_activity_14</div>
+        <div class="col"><i class="blast-fellow_activity_14"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/fellow_activity_14.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">fellow_activity_15</div>
+        <div class="col"><i class="blast-fellow_activity_15"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/fellow_activity_15.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">fellow_activity_16</div>
+        <div class="col"><i class="blast-fellow_activity_16"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/fellow_activity_16.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">fellow_activity_17</div>
+        <div class="col"><i class="blast-fellow_activity_17"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/fellow_activity_17.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">fellow_activity_18</div>
+        <div class="col"><i class="blast-fellow_activity_18"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/fellow_activity_18.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">fellow_activity_19</div>
+        <div class="col"><i class="blast-fellow_activity_19"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/fellow_activity_19.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">fellow_activity_20</div>
+        <div class="col"><i class="blast-fellow_activity_20"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/fellow_activity_20.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">fellow_activity_21</div>
+        <div class="col"><i class="blast-fellow_activity_21"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/fellow_activity_21.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">fellow_activity_22</div>
+        <div class="col"><i class="blast-fellow_activity_22"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/fellow_activity_22.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">fellow_emote_00</div>
+        <div class="col"><i class="blast-fellow_emote_00"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/fellow_emote_00.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">fellow_emote_01</div>
+        <div class="col"><i class="blast-fellow_emote_01"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/fellow_emote_01.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">fellow_emote_02</div>
+        <div class="col"><i class="blast-fellow_emote_02"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/fellow_emote_02.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">fellow_emote_03</div>
+        <div class="col"><i class="blast-fellow_emote_03"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/fellow_emote_03.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">fellow_emote_04</div>
+        <div class="col"><i class="blast-fellow_emote_04"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/fellow_emote_04.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">fellow_emote_05</div>
+        <div class="col"><i class="blast-fellow_emote_05"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/fellow_emote_05.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">fellow_emote_06</div>
+        <div class="col"><i class="blast-fellow_emote_06"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/fellow_emote_06.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">fellow_emote_07</div>
+        <div class="col"><i class="blast-fellow_emote_07"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/fellow_emote_07.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">reaction_emoji_category_00</div>
+        <div class="col"><i class="blast-reaction_emoji_category_00"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/reaction_emoji_category_00.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">reaction_emoji_category_01</div>
+        <div class="col"><i class="blast-reaction_emoji_category_01"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/reaction_emoji_category_01.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">reaction_emoji_category_02</div>
+        <div class="col"><i class="blast-reaction_emoji_category_02"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/reaction_emoji_category_02.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">reaction_emoji_category_03</div>
+        <div class="col"><i class="blast-reaction_emoji_category_03"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/reaction_emoji_category_03.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">reaction_emoji_category_04</div>
+        <div class="col"><i class="blast-reaction_emoji_category_04"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/reaction_emoji_category_04.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">reaction_emoji_category_05</div>
+        <div class="col"><i class="blast-reaction_emoji_category_05"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/reaction_emoji_category_05.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">reaction_emoji_category_06</div>
+        <div class="col"><i class="blast-reaction_emoji_category_06"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/reaction_emoji_category_06.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">reaction_emoji_category_07</div>
+        <div class="col"><i class="blast-reaction_emoji_category_07"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/reaction_emoji_category_07.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">reaction_emoji_category_08</div>
+        <div class="col"><i class="blast-reaction_emoji_category_08"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/reaction_emoji_category_08.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">reaction_emoji_category_09</div>
+        <div class="col"><i class="blast-reaction_emoji_category_09"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/reaction_emoji_category_09.svg"/></div>
+        
+        </div>
+      <div class="row">
+        <div class="col icon-ref">reaction_emoji_category_10</div>
+        <div class="col"><i class="blast-reaction_emoji_category_10"></i></div>
+        <div class="col"><img class="svg-icon" src="svg/reaction_emoji_category_10.svg"/></div>
+        
+        </div>
+</body>
+</html>
