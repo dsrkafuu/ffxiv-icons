@@ -13,9 +13,15 @@ Includes:
 
 ## Updating
 
-- Extract data from the companion app
-- Convert the font files to SVGs at https://convertio.co/ttf-svg/
-- Run SVG splitting script to split the SVGs into individual icons
+1. Put the APKMirror `.apkm` bundle in `temp/`.
+2. Run `bun run app:extract`.
+
+The script extracts the nested APKs with a 7-Zip-compatible CLI, finds
+`assets/font/FFXIVAppIcons.ttf`, converts it to an SVG font locally, and runs
+`font-blast` to regenerate the individual icons under `app/svg/svg/`. The
+intermediate files are kept under `temp/.ffxiv-icons-work/`, which is ignored
+by Git. Use `bun run app:extract -- --dry-run` to generate and validate without
+updating `app/`, or pass a specific file with `--apkm <path>`.
 
 ## LICENSE
 
